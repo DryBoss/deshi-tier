@@ -1,0 +1,124 @@
+/* Shared look for the public site (src/styles.css) and the admin (src/admin/admin.css).
+   Each entry imports Tailwind itself, so each bundle only gets the utilities it uses. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+  --color-paper: #f7f1e3;
+  --color-paper-2: #ede3cc;
+  --color-ink: #1f1a14;
+  --color-muted: #7a6a55;
+  --color-line: rgb(60 40 20 / 0.13);
+  --color-bdg: #006a4e;
+  --color-bdg-dark: #004d38;
+  --color-bdr: #f42a41;
+  --color-sun: #ffd23f;
+  --animate-up: up 0.2s ease-out;
+  --animate-pop: pop 0.18s ease-out;
+}
+@keyframes up {
+  from { transform: translateY(18px); opacity: 0; }
+}
+@keyframes pop {
+  from { transform: scale(0.92); opacity: 0; }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply min-h-screen bg-paper pb-28 font-sans text-ink antialiased;
+    background-image: radial-gradient(rgb(80 50 20 / 0.05) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+  body.noscroll { overflow: hidden; }
+  body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white/85 px-4 py-2.5 font-semibold text-ink no-underline shadow-sm transition select-none;
+    @apply hover:bg-white active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn svg { @apply size-[1.15em] shrink-0; }
+  .btn.primary { @apply border-ink bg-ink text-white hover:bg-black; }
+  .btn.bd { @apply border-bdg bg-bdg text-white hover:bg-bdg-dark; }
+  .btn.dark-alt { @apply border-[#3a2f24] bg-[#3a2f24] text-white hover:bg-[#2c231a]; }
+  .btn.sun { @apply border-[#e8b90f] bg-sun text-ink hover:bg-[#ffcb1a]; }
+  .btn.glass { @apply border-white/20 bg-white/10 text-white shadow-none hover:bg-white/20; }
+  .btn.danger { @apply text-red-700; }
+  .btn.sm { @apply rounded-lg px-2.5 py-1.5 text-sm; }
+  .btn.lg { @apply rounded-2xl px-5 py-3.5 text-base; }
+  .btn.full { @apply w-full; }
+  .btn.disabled { @apply pointer-events-none opacity-40; }
+  /* a clear keyboard focus ring everywhere (mouse clicks don't show it) */
+  .btn, .chip, .seg > button, .seg > a, .x {
+    @apply outline-none focus-visible:ring-3 focus-visible:ring-bdg/45 focus-visible:ring-offset-1 focus-visible:ring-offset-paper;
+  }
+
+  .seg { @apply flex gap-1 rounded-2xl bg-paper-2 p-1; }
+  .seg > button, .seg > a {
+    @apply flex flex-1 items-center justify-center gap-1.5 rounded-xl border-0 bg-transparent px-2 py-2 text-sm font-semibold whitespace-nowrap text-muted no-underline transition;
+  }
+  .seg > .on { @apply bg-white text-ink shadow-sm; }
+  .seg svg { @apply size-4; }
+
+  .chip { @apply rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-muted transition hover:text-ink; }
+  .chip.on { @apply border-ink bg-ink text-white; }
+
+  .card { @apply rounded-2xl border border-line bg-white/85 p-4 shadow-sm; }
+  .field, .form input:not([type='checkbox']):not([type='file']), .form select, .form textarea {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition placeholder:text-muted/60;
+    @apply focus:border-bdg focus:ring-4 focus:ring-bdg/15;
+  }
+  .form { @apply flex flex-col gap-3.5; }
+  .form label { @apply flex flex-col gap-1.5 text-sm font-semibold; }
+  .form label small, .form small { @apply font-normal text-muted; }
+  .muted { @apply text-sm text-muted; }
+  .err { @apply rounded-xl bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700; }
+  .loading { @apply flex items-center justify-center gap-2 py-16 text-muted; }
+  .x { @apply grid size-9 place-items-center rounded-full border-0 bg-transparent text-muted transition hover:bg-black/5 hover:text-ink disabled:opacity-30; }
+
+  /* ---- tier board ---- */
+  .board { @apply select-none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .tier-row { @apply flex min-h-[100px] overflow-hidden rounded-2xl bg-white/55 ring-1 ring-line transition sm:min-h-[112px]; }
+  .tier-lab { @apply grid w-16 shrink-0 place-items-center font-display text-4xl font-extrabold text-ink/85 sm:w-20 sm:text-5xl; }
+  .cells { @apply flex min-w-0 flex-1 flex-wrap content-start gap-2 p-2; }
+  .pool { @apply mt-4 rounded-2xl border-2 border-dashed border-ink/15 bg-paper-2/60 transition; }
+  .board.picking [data-zone] { @apply cursor-pointer ring-2 ring-bdg/40; }
+  [data-zone].over { @apply bg-bdg/10 ring-2 ring-bdg; }
+  .tile {
+    @apply relative flex h-[88px] w-[76px] cursor-grab flex-col items-center justify-center gap-1 rounded-xl bg-white px-1 py-1.5 outline-none transition;
+    @apply shadow-[0_1px_0_rgba(0,0,0,.05),0_3px_8px_rgba(60,40,20,.13)] sm:h-[100px] sm:w-[92px];
+    touch-action: manipulation;
+  }
+  @media (hover: hover) {
+    .tile:not(.still):hover { @apply -translate-y-0.5; }
+  }
+  .tile.still { @apply cursor-default; }
+  .tile:focus-visible { @apply ring-3 ring-bdg; }
+  .tile img { @apply pointer-events-none size-11 rounded-lg object-cover sm:size-12; }
+  .mono { @apply grid shrink-0 place-items-center rounded-xl font-display font-extrabold tracking-tight text-white shadow-inner; }
+  .tile .mono { @apply size-11 text-base sm:size-12 sm:text-lg; }
+  .tile .nm { @apply line-clamp-2 text-center text-[11px] leading-tight font-semibold break-words sm:text-xs; }
+  .tile.sel { @apply -translate-y-1 scale-105 ring-3 ring-bdr; }
+  .tile.dragging { @apply opacity-25; }
+  .tile .note { @apply absolute -top-1.5 -right-1.5 rounded-md bg-ink px-1.5 py-0.5 text-[10px] font-bold text-white shadow; }
+  /* drop marker: a bar on the side of the tile the dragged item will land next to */
+  .tile.ins-before::before, .tile.ins-after::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-1 w-1 rounded-full bg-bdg;
+  }
+  .tile.ins-before::before { left: -6px; }
+  .tile.ins-after::after { right: -6px; }
+  .ghost { @apply pointer-events-none fixed top-0 left-0 z-[1000] hidden; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.28)); }
+  .ghost .tile { @apply scale-110; }
+  .ghost .tile::before, .ghost .tile::after { display: none; }
+}

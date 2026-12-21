@@ -1,0 +1,6 @@
+/* Public site stylesheet. Only the public pages are scanned for classes, so admin-only
+   utilities stay in the admin bundle (src/admin/admin.css). */
+@import 'tailwindcss' source(none);
+@import './theme.css';
+@source '../index.html';
+@source './*.{ts,tsx}';

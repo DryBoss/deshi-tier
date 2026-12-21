@@ -1,0 +1,6 @@
+/* Admin stylesheet: the shared theme plus every utility used by the admin and the shared components. */
+@import 'tailwindcss' source(none);
+@import '../theme.css';
+@source '../../admin/index.html';
+@source '../*.{ts,tsx}';
+@source './*.{ts,tsx}';
