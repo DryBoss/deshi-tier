@@ -203,6 +203,11 @@ export function App() {
         <p class="flex items-center justify-center gap-1.5">
           <ShieldCheck class="size-3.5" /> No login · your rankings are saved only on this device
         </p>
+        <p class="mt-2">
+          <a class="underline" href={`${import.meta.env.BASE_URL}credits.html`}>
+            Image credits
+          </a>
+        </p>
       </footer>
       {suggest && <SuggestModal packs={packs || []} current={pid} onClose={() => setSuggest(false)} />}
       {report && pack && <ReportModal pack={pack} onClose={() => setReport(false)} />}
